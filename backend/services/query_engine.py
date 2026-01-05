@@ -35,7 +35,6 @@ class QueryEngine:
         
     def _get_schema(self, file_path):
         try:
-            # Create a temporary view to inspect schema
             self.conn.execute(f"CREATE OR REPLACE VIEW temp_view AS SELECT * FROM read_csv_auto('{file_path}')")
             desc = self.conn.execute("DESCRIBE temp_view").fetchall() # [(column_name, column_type, null, key, default, extra), ...]
             schema_str = ", ".join([f"{col[0]} ({col[1]})" for col in desc])
@@ -74,22 +73,17 @@ RULES:
             )
             content = response.choices[0].message.content.strip()
             
-            # Robust extraction of SQL from markdown or text
             import re
             sql_match = re.search(r"```sql\n(.*?)```", content, re.DOTALL)
             if sql_match:
                 sql = sql_match.group(1).strip()
             elif "```" in content:
-                 # Fallback for generic code blocks
                  sql_match = re.search(r"```\n(.*?)```", content, re.DOTALL)
                  if sql_match:
                      sql = sql_match.group(1).strip()
                  else:
                      sql = content
             else:
-                # No markdown, but maybe it has conversational text?
-                # Only take the part that looks like a query (starts with SELECT/WITH)
-                # Simple heuristic: find first occurrence of SELECT or WITH
                 match = re.search(r"(?i)\b(SELECT|WITH)\b", content)
                 if match:
                     sql = content[match.start():]
@@ -104,13 +98,8 @@ RULES:
             return None
 
     def execute_query(self, sql, file_path):
-        # We need to replace `data` with the actual file read function or create a view
-        # Easiest is to create the view first
         try:
             self.conn.execute(f"CREATE OR REPLACE VIEW data AS SELECT * FROM read_csv_auto('{file_path}')")
-            # Limit result to 100 rows for safety
-            # But the user might want aggregates. 
-            # We'll run the query as is.
             df = self.conn.execute(sql).df()
             return df
         except Exception as e:
@@ -141,7 +130,6 @@ RULES:
             explanation = text
             chart_type = "bar" # default
             
-            # extract chart hint
             lines = text.split('\n')
             final_explanation = []
             for line in lines:
