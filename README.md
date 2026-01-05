@@ -1,4 +1,4 @@
-# Natural-Language Analyst 🤖📊
+# Natural-Language Analyst
 
 An AI-powered data analysis tool that allows you to upload **CSV** or **Excel** files and ask questions in plain English. It uses DuckDB for fast SQL queries and a Large Language Model (Perplexity Sonar-Pro) to explain the results and generate visualizations.
 
@@ -18,7 +18,7 @@ An AI-powered data analysis tool that allows you to upload **CSV** or **Excel** 
 
 ---
 
-## 🚀 Quick Start Guide
+## Quick Start Guide
 
 ### 1. Setup Backend (The Brain)
 Open a terminal and run:
@@ -63,7 +63,7 @@ Typically runs at `http://localhost:5173`. Open this link in your browser.
 
 ---
 
-## 🛑 Troubleshooting
+## Troubleshooting
 
 **"Invalid Model" Error:**
 Ensure `backend/services/query_engine.py` has `self.model = "sonar-pro"`.
