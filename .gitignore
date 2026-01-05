@@ -1,0 +1,12 @@
+# Global
+__pycache__/
+*.pyc
+.DS_Store
+
+# Backend
+backend/.env
+backend/venv/
+backend/uploads/
+
+# Frontend
+frontend/node_modules/
